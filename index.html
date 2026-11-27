@@ -5,389 +5,242 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101522">
 <title>تحديات ⚔️⚔️</title>
-
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,Tahoma,sans-serif;
- background:#101522;
- color:#fff;
- min-height:100vh;
-}
-header{
- display:flex;justify-content:space-between;
- align-items:center;padding:18px;
- border-bottom:1px solid #30384b;
-}
-.logo{font-size:22px;font-weight:bold;color:#f5c45e}
-button{
- border:0;cursor:pointer;font-size:16px;
- border-radius:12px;padding:13px;
-}
-.lang{background:#283247;color:white}
-main{max-width:550px;margin:auto;padding:20px}
-.hero{text-align:center;padding:30px 5px}
-.sword{font-size:55px}
-h1{color:#f5c45e;font-size:30px}
-.subtitle{color:#aab4c8;line-height:1.8}
-.stats{
- display:grid;grid-template-columns:1fr 1fr;
- gap:12px;margin:20px 0;
-}
-.stat,.panel{
- background:#1b2435;border:1px solid #303b50;
- padding:17px;border-radius:16px;
-}
-.stat{text-align:center}
-.stat strong{display:block;color:#f5c45e;font-size:23px}
-.categories{display:grid;gap:13px}
-.category{
- background:#202b40;color:white;
- border:1px solid #3a4760;
- text-align:right;padding:18px;
- width:100%;display:flex;
- justify-content:space-between;align-items:center;
-}
-.category:hover{border-color:#f5c45e}
-.category span:first-child{font-size:25px}
-.primary{
- background:#e9b94f;color:#171b25;
- font-weight:bold;width:100%;
-}
-.secondary{
- background:#303c52;color:white;width:100%;
-}
-#game{display:none}
-#result{display:none;text-align:center}
-.progress{
- height:8px;background:#30394a;
- border-radius:10px;margin:20px 0;
- overflow:hidden;
-}
-#bar{height:100%;width:0;background:#f5c45e}
-.question{font-size:22px;line-height:1.7}
-.answers{display:grid;gap:12px;margin:22px 0}
-.answer{
- width:100%;background:#27334a;
- color:white;text-align:start;
- border:1px solid #45516a;
-}
-.answer.correct{background:#176b48}
-.answer.wrong{background:#913c45}
-.answer:disabled{cursor:default}
-#feedback{min-height:28px;color:#f5c45e}
-footer{
- text-align:center;padding:25px;
- color:#8490a6;font-size:13px;
-}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Tahoma,sans-serif;background:#101522;color:#fff;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px;border-bottom:1px solid #30384b;position:sticky;top:0;background:#101522;z-index:5}
+.logo{font-size:21px;font-weight:bold;color:#f5c45e}button,input{font:inherit}button{border:0;cursor:pointer;font-size:15px;border-radius:12px;padding:12px}
+button:disabled{opacity:.55;cursor:not-allowed}.lang,.secondary,.tab{background:#283247;color:white}.primary{background:#e9b94f;color:#171b25;font-weight:bold;width:100%}
+main{max-width:650px;margin:auto;padding:16px}.hero{text-align:center;padding:26px 5px}.sword{font-size:54px}h1{color:#f5c45e;font-size:29px}.subtitle{color:#aab4c8;line-height:1.8}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.stat,.panel,.card{background:#1b2435;border:1px solid #303b50;padding:15px;border-radius:16px}.stat{text-align:center}.stat strong{display:block;color:#f5c45e;font-size:23px;margin-top:6px}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:16px 0}.tab{padding:10px 5px;font-size:13px}.tab.active{background:#e9b94f;color:#171b25;font-weight:bold}
+.categories{display:grid;gap:12px}.category{background:#202b40;color:white;border:1px solid #3a4760;text-align:right;padding:17px;width:100%;display:flex;justify-content:space-between;align-items:center}.category span:first-child{font-size:25px}
+#game,#result,.page{display:none}.progress{height:8px;background:#30394a;border-radius:10px;margin:18px 0;overflow:hidden}#bar{height:100%;width:0;background:#f5c45e}.question{font-size:21px;line-height:1.7}.answers{display:grid;gap:10px;margin:20px 0}.answer{width:100%;background:#27334a;color:white;text-align:start;border:1px solid #45516a}.answer.correct{background:#176b48}.answer.wrong{background:#913c45}.answer:disabled{cursor:default}#feedback{min-height:26px;color:#f5c45e}
+.field{width:100%;padding:13px;border-radius:10px;border:1px solid #46536c;background:#111a29;color:white;margin:7px 0 12px}.form-grid{display:grid;gap:6px}.muted{color:#aab4c8;font-size:13px;line-height:1.7}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.list{display:grid;gap:9px;margin-top:12px}.item{background:#202b40;border:1px solid #3a4760;padding:13px;border-radius:12px;overflow-wrap:anywhere}.item strong{color:#f5c45e}.notice{padding:11px;border-radius:10px;background:#172d2b;color:#a9f0d0;margin:10px 0;line-height:1.6}.error{background:#3a2028;color:#ffc3c8}.hidden{display:none!important}
+footer{text-align:center;padding:25px;color:#8490a6;font-size:13px}
+@media(max-width:380px){.nav{grid-template-columns:repeat(2,1fr)}header{padding:12px}.logo{font-size:18px}}
 </style>
 </head>
-
 <body>
-
 <header>
  <div class="logo">⚔️ تحديات ⚔️</div>
- <button class="lang" onclick="toggleLang()" id="langBtn">English</button>
+ <div class="row" style="flex:0 0 auto;gap:7px">
+  <button class="lang" onclick="toggleLang()" id="langBtn">English</button>
+  <button class="secondary" onclick="showPage('account')" id="accountBtn">حسابي</button>
+ </div>
 </header>
-
 <main>
  <section id="home">
-  <div class="hero">
-   <div class="sword">⚔️⚔️</div>
-   <h1 id="title">تحديات الأبطال</h1>
-   <p class="subtitle" id="intro">
-    اختبر ذكاءك، اجمع النقاط، وتحدى أصدقاءك!
-   </p>
-  </div>
-
+  <div class="hero"><div class="sword">⚔️⚔️</div><h1 id="title">تحديات الأبطال</h1><p class="subtitle" id="intro">اختبر ذكاءك، اجمع النقاط، وتحدى أصدقاءك!</p></div>
   <div class="stats">
-   <div class="stat">
-    <span id="bestLabel">أفضل نتيجة</span>
-    <strong id="best">0</strong>
-   </div>
-   <div class="stat">
-    <span id="totalLabel">عدد التحديات</span>
-    <strong id="total">0</strong>
-   </div>
+   <div class="stat"><span id="bestLabel">أفضل نتيجة</span><strong id="best">0</strong></div>
+   <div class="stat"><span id="totalLabel">عدد التحديات</span><strong id="total">0</strong></div>
   </div>
-
+  <nav class="nav">
+   <button class="tab active" onclick="showPage('home')" id="navHome">الرئيسية</button>
+   <button class="tab" onclick="showPage('account')" id="navAccount">حسابي</button>
+   <button class="tab" onclick="showPage('friends')" id="navFriends">الأصدقاء</button>
+   <button class="tab" onclick="showPage('ranking')" id="navRanking">الترتيب</button>
+  </nav>
   <h3 id="choose">اختر التحدي الذي يناسبك</h3>
   <div class="categories">
-   <button class="category" onclick="startGame('general')">
-    <span>🌍</span><span id="cat1">معلومات عامة</span>
-   </button>
-   <button class="category" onclick="startGame('science')">
-    <span>🔬</span><span id="cat2">علوم وذكاء</span>
-   </button>
-   <button class="category" onclick="startGame('riddles')">
-    <span>🧩</span><span id="cat3">ألغاز وتفكير</span>
-   </button>
-   <button class="category" onclick="startGame('history')">
-    <span>🏛️</span><span id="cat4">تاريخ وجغرافيا</span>
-   </button>
+   <button class="category" onclick="startGame('general')"><span>🌍</span><span id="cat1">معلومات عامة</span></button>
+   <button class="category" onclick="startGame('science')"><span>🔬</span><span id="cat2">علوم وذكاء</span></button>
+   <button class="category" onclick="startGame('riddles')"><span>🧩</span><span id="cat3">ألغاز وتفكير</span></button>
+   <button class="category" onclick="startGame('history')"><span>🏛️</span><span id="cat4">تاريخ وجغرافيا</span></button>
   </div>
+ </section>
+
+ <section id="account" class="page panel">
+  <h2 id="accountTitle">حساب اللاعب</h2>
+  <p class="muted" id="accountHint">أنشئ حسابًا لحفظ نتائجك ومنافسة الآخرين.</p>
+  <div id="authForms">
+   <label id="emailLabel">البريد الإلكتروني</label><input class="field" id="email" type="email" autocomplete="email" placeholder="name@example.com">
+   <label id="passwordLabel">كلمة المرور</label><input class="field" id="password" type="password" autocomplete="current-password" placeholder="6 أحرف على الأقل">
+   <div id="signupExtra">
+    <label id="usernameLabel">اسم اللاعب</label><input class="field" id="username" maxlength="24" placeholder="champion123">
+    <label id="displayLabel">الاسم الظاهر</label><input class="field" id="displayName" maxlength="35" placeholder="اسمك">
+   </div>
+   <div class="actions"><button class="primary" onclick="signUp()" id="signupBtn">إنشاء حساب</button><button class="secondary" onclick="signIn()" id="loginBtn">تسجيل الدخول</button></div>
+   <p class="muted" id="emailNote">قد يطلب منك تأكيد البريد الإلكتروني قبل تسجيل الدخول.</p>
+  </div>
+  <div id="signedIn" class="hidden">
+   <div class="item"><div id="signedAsLabel">مسجل الدخول باسم</div><strong id="signedAs">—</strong><p class="muted" id="signedEmail"></p></div>
+   <div class="stats"><div class="stat"><span id="pointsLabel">إجمالي النقاط</span><strong id="myPoints">0</strong></div><div class="stat"><span id="playedLabel">المسابقات</span><strong id="myPlayed">0</strong></div></div>
+   <button class="secondary" onclick="signOut()" id="logoutBtn">تسجيل الخروج</button>
+  </div>
+  <div id="authMessage" class="muted" aria-live="polite"></div>
+  <button class="secondary" style="width:100%;margin-top:12px" onclick="showPage('home')" id="backHome">العودة للرئيسية</button>
+ </section>
+
+ <section id="friends" class="page panel">
+  <h2 id="friendsTitle">تحدي الأصدقاء</h2><p class="muted" id="friendsHint">أنشئ تحديًا وشارك كوده مع صديقك، أو أدخل كودًا وصلك.</p>
+  <button class="primary" onclick="createChallenge()" id="createChallengeBtn">إنشاء تحدٍ جديد</button>
+  <label id="codeLabel">كود دعوة صديق</label><input class="field" id="joinCode" maxlength="8" placeholder="مثال: A1B2C3D4" dir="ltr">
+  <button class="secondary" style="width:100%" onclick="joinChallenge()" id="joinBtn">الانضمام بالكود</button>
+  <div id="friendMessage" class="muted" aria-live="polite"></div><h3 id="myChallengesTitle">تحدياتي</h3><div id="challengeList" class="list"></div>
+  <button class="secondary" style="width:100%;margin-top:14px" onclick="loadChallenges()" id="refreshChallenges">تحديث القائمة</button>
+ </section>
+
+ <section id="ranking" class="page panel">
+  <h2 id="rankingTitle">الترتيب العالمي</h2><p class="muted" id="rankingHint">أفضل اللاعبين حسب مجموع النقاط المسجلة.</p>
+  <button class="secondary" style="width:100%" onclick="loadLeaderboard()" id="refreshRanking">تحديث الترتيب</button>
+  <div id="leaderboard" class="list"></div>
  </section>
 
  <section id="game" class="panel">
-  <div style="display:flex;justify-content:space-between">
-   <span id="questionCount">السؤال 1 من 10</span>
-   <span>⏱️ <b id="timer">20</b></span>
-  </div>
-  <div class="progress"><div id="bar"></div></div>
-  <h2 class="question" id="question"></h2>
-  <div class="answers" id="answers"></div>
-  <p id="feedback"></p>
-  <button class="secondary" onclick="goHome()" id="exit">
-   خروج
-  </button>
+  <div style="display:flex;justify-content:space-between"><span id="questionCount">السؤال 1 من 10</span><span>⏱️ <b id="timer">20</b></span></div>
+  <div class="progress"><div id="bar"></div></div><h2 class="question" id="question"></h2><div class="answers" id="answers"></div><p id="feedback"></p>
+  <button class="secondary" onclick="goHome()" id="exit">خروج</button>
  </section>
-
- <section id="result" class="panel">
-  <div style="font-size:55px">🏆</div>
-  <h1 id="resultTitle">أحسنت!</h1>
-  <p id="resultText"></p>
-  <h2 id="score" style="color:#f5c45e;font-size:38px"></h2>
-  <p id="bestResult"></p>
-  <button class="primary" onclick="shareResult()" id="share">
-   مشاركة النتيجة
-  </button>
-  <br><br>
-  <button class="secondary" onclick="goHome()" id="again">
-   العودة للرئيسية
-  </button>
+ <section id="result" class="panel" style="text-align:center">
+  <div style="font-size:55px">🏆</div><h1 id="resultTitle">أحسنت!</h1><p id="resultText"></p><h2 id="score" style="color:#f5c45e;font-size:38px"></h2><p id="bestResult"></p>
+  <button class="primary" onclick="shareResult()" id="share">مشاركة النتيجة</button><br><br><button class="secondary" onclick="goHome()" id="again">العودة للرئيسية</button>
  </section>
 </main>
+<footer id="footer">تحديات ⚔️⚔️ - العب، تعلم، وتحدى أصدقاءك</footer>
 
-<footer id="footer">
- تحديات ⚔️⚔️ - العب، تعلم، وتحدى أصدقاءك
-</footer>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const questions = {
+// إعدادات Supabase العامة: المفتاح Publishable صالح للواجهة مع تفعيل RLS.
+const SUPABASE_URL = "https://dxpzhgpumqdssefsjdtn.supabase.co";
+const SUPABASE_KEY = "sb_publishable_t5mFQjjWIzOULSMK6uQTEw_iY12VOck";
+const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
+const questions={
  general:[
-  {q:["ما عاصمة مصر؟","What is the capital of Egypt?"],
-   a:[["القاهرة","الإسكندرية","الجيزة","الأقصر"],
-      ["Cairo","Alexandria","Giza","Luxor"]],c:0},
-  {q:["كم عدد أيام السنة العادية؟","How many days are in a normal year?"],
-   a:[["360","365","366","300"],
-      ["360","365","366","300"]],c:1},
-  {q:["ما أكبر محيط في العالم؟","What is the largest ocean?"],
-   a:[["الأطلسي","الهندي","الهادئ","المتجمد"],
-      ["Atlantic","Indian","Pacific","Arctic"]],c:2},
-  {q:["ما العملة الرسمية في اليابان؟","What is Japan's currency?"],
-   a:[["الين","الدولار","اليورو","اليوان"],
-      ["Yen","Dollar","Euro","Yuan"]],c:0}
- ],
+  {q:["ما عاصمة مصر؟","What is the capital of Egypt?"],a:[["القاهرة","الإسكندرية","الجيزة","الأقصر"],["Cairo","Alexandria","Giza","Luxor"]],c:0},
+  {q:["كم عدد أيام السنة العادية؟","How many days are in a normal year?"],a:[["360","365","366","300"],["360","365","366","300"]],c:1},
+  {q:["ما أكبر محيط في العالم؟","What is the largest ocean?"],a:[["الأطلسي","الهندي","الهادئ","المتجمد"],["Atlantic","Indian","Pacific","Arctic"]],c:2},
+  {q:["ما العملة الرسمية في اليابان؟","What is Japan's currency?"],a:[["الين","الدولار","اليورو","اليوان"],["Yen","Dollar","Euro","Yuan"]],c:0}],
  science:[
-  {q:["ما الكوكب المعروف بالكوكب الأحمر؟","Which planet is known as the Red Planet?"],
-   a:[["الزهرة","المريخ","المشتري","عطارد"],
-      ["Venus","Mars","Jupiter","Mercury"]],c:1},
-  {q:["ما الغاز الذي يحتاجه الإنسان للتنفس؟","Which gas do humans need to breathe?"],
-   a:[["النيتروجين","الأكسجين","الهيدروجين","الهيليوم"],
-      ["Nitrogen","Oxygen","Hydrogen","Helium"]],c:1},
-  {q:["كم عدد أرجل العنكبوت؟","How many legs does a spider have?"],
-   a:[["6","8","10","4"],
-      ["6","8","10","4"]],c:1},
-  {q:["ما مركز المجموعة الشمسية؟","What is at the center of our solar system?"],
-   a:[["الأرض","القمر","الشمس","المريخ"],
-      ["Earth","Moon","Sun","Mars"]],c:2}
- ],
+  {q:["ما الكوكب المعروف بالكوكب الأحمر؟","Which planet is known as the Red Planet?"],a:[["الزهرة","المريخ","المشتري","عطارد"],["Venus","Mars","Jupiter","Mercury"]],c:1},
+  {q:["ما الغاز الذي يحتاجه الإنسان للتنفس؟","Which gas do humans need to breathe?"],a:[["النيتروجين","الأكسجين","الهيدروجين","الهيليوم"],["Nitrogen","Oxygen","Hydrogen","Helium"]],c:1},
+  {q:["كم عدد أرجل العنكبوت؟","How many legs does a spider have?"],a:[["6","8","10","4"],["6","8","10","4"]],c:1},
+  {q:["ما مركز المجموعة الشمسية؟","What is at the center of our solar system?"],a:[["الأرض","القمر","الشمس","المريخ"],["Earth","Moon","Sun","Mars"]],c:2}],
  riddles:[
-  {q:["شيء كلما أخذت منه كبر، فما هو؟","What gets bigger the more you take away?"],
-   a:[["الحفرة","العمر","الكتاب","البحر"],
-      ["A hole","Age","A book","The sea"]],c:0},
-  {q:["ما الشيء الذي له أسنان ولا يعض؟","What has teeth but cannot bite?"],
-   a:[["الأسد","المشط","الكلب","التمساح"],
-      ["Lion","Comb","Dog","Crocodile"]],c:1},
-  {q:["ما الشيء الذي يكتب ولا يقرأ؟","What writes but cannot read?"],
-   a:[["القلم","الكتاب","الطالب","المعلم"],
-      ["Pen","Book","Student","Teacher"]],c:0},
-  {q:["ما الشيء الذي له عين ولا يرى؟","What has an eye but cannot see?"],
-   a:[["الإنسان","الإبرة","القط","النسر"],
-      ["Human","Needle","Cat","Eagle"]],c:1}
- ],
+  {q:["شيء كلما أخذت منه كبر، فما هو؟","What gets bigger the more you take away?"],a:[["الحفرة","العمر","الكتاب","البحر"],["A hole","Age","A book","The sea"]],c:0},
+  {q:["ما الشيء الذي له أسنان ولا يعض؟","What has teeth but cannot bite?"],a:[["الأسد","المشط","الكلب","التمساح"],["Lion","Comb","Dog","Crocodile"]],c:1},
+  {q:["ما الشيء الذي يكتب ولا يقرأ؟","What writes but cannot read?"],a:[["القلم","الكتاب","الطالب","المعلم"],["Pen","Book","Student","Teacher"]],c:0},
+  {q:["ما الشيء الذي له عين ولا يرى؟","What has an eye but cannot see?"],a:[["الإنسان","الإبرة","القط","النسر"],["Human","Needle","Cat","Eagle"]],c:1}],
  history:[
-  {q:["في أي قارة تقع مصر؟","On which continent is Egypt?"],
-   a:[["آسيا فقط","أفريقيا","أوروبا","أمريكا"],
-      ["Asia only","Africa","Europe","America"]],c:1},
-  {q:["أين توجد الأهرامات الشهيرة؟","Where are the famous pyramids?"],
-   a:[["مصر","اليونان","الهند","الصين"],
-      ["Egypt","Greece","India","China"]],c:0},
-  {q:["ما عاصمة فرنسا؟","What is the capital of France?"],
-   a:[["روما","باريس","مدريد","برلين"],
-      ["Rome","Paris","Madrid","Berlin"]],c:1},
-  {q:["ما النهر الشهير الذي يمر بمصر؟","Which famous river flows through Egypt?"],
-   a:[["الأمازون","النيل","الدانوب","الفرات"],
-      ["Amazon","Nile","Danube","Euphrates"]],c:1}
- ]
+  {q:["في أي قارة تقع مصر؟","On which continent is Egypt?"],a:[["آسيا فقط","أفريقيا","أوروبا","أمريكا"],["Asia only","Africa","Europe","America"]],c:1},
+  {q:["أين توجد الأهرامات الشهيرة؟","Where are the famous pyramids?"],a:[["مصر","اليونان","الهند","الصين"],["Egypt","Greece","India","China"]],c:0},
+  {q:["ما عاصمة فرنسا؟","What is the capital of France?"],a:[["روما","باريس","مدريد","برلين"],["Rome","Paris","Madrid","Berlin"]],c:1},
+  {q:["ما النهر الشهير الذي يمر بمصر؟","Which famous river flows through Egypt?"],a:[["الأمازون","النيل","الدانوب","الفرات"],["Amazon","Nile","Danube","Euphrates"]],c:1}]
 };
-
-const words = {
- ar:{
-  title:"تحديات الأبطال",
-  intro:"اختبر ذكاءك، اجمع النقاط، وتحدى أصدقاءك!",
-  best:"أفضل نتيجة",total:"عدد التحديات",
-  choose:"اختر التحدي الذي يناسبك",
-  cats:["معلومات عامة","علوم وذكاء","ألغاز وتفكير","تاريخ وجغرافيا"],
-  question:"السؤال",of:"من",correct:"إجابة صحيحة! أحسنت 🎉",
-  wrong:"إجابة غير صحيحة!",
-  time:"انتهى الوقت!",
-  result:"انتهى التحدي!",points:"نقاطك",
-  share:"مشاركة النتيجة",again:"العودة للرئيسية",
-  exit:"خروج",footer:"تحديات ⚔️⚔️ - العب، تعلم، وتحدى أصدقاءك",
-  bestResult:"أفضل نتيجة"
- },
- en:{
-  title:"Champions Challenge",
-  intro:"Test your brain, earn points and challenge friends!",
-  best:"Best score",total:"Challenges played",
-  choose:"Choose your challenge",
-  cats:["General Knowledge","Science & IQ","Riddles & Logic","History & Geography"],
-  question:"Question",of:"of",correct:"Correct! Well done 🎉",
-  wrong:"Wrong answer!",time:"Time is up!",
-  result:"Challenge completed!",points:"Your score",
-  share:"Share your score",again:"Back to Home",
-  exit:"Exit",footer:"Challenges ⚔️⚔️ - Play, Learn, Challenge",
-  bestResult:"Best score"
- }
+const words={
+ ar:{title:"تحديات الأبطال",intro:"اختبر ذكاءك، اجمع النقاط، وتحدى أصدقاءك!",best:"أفضل نتيجة",total:"عدد التحديات",choose:"اختر التحدي الذي يناسبك",cats:["معلومات عامة","علوم وذكاء","ألغاز وتفكير","تاريخ وجغرافيا"],question:"السؤال",of:"من",correct:"إجابة صحيحة! أحسنت 🎉",wrong:"إجابة غير صحيحة!",time:"انتهى الوقت!",result:"انتهى التحدي!",points:"نقاطك",share:"مشاركة النتيجة",again:"العودة للرئيسية",exit:"خروج",footer:"تحديات ⚔️⚔️ - العب، تعلم، وتحدى أصدقاءك",bestResult:"أفضل نتيجة",home:"الرئيسية",account:"حسابي",friends:"الأصدقاء",ranking:"الترتيب",accountTitle:"حساب اللاعب",accountHint:"أنشئ حسابًا لحفظ نتائجك ومنافسة الآخرين.",email:"البريد الإلكتروني",password:"كلمة المرور",username:"اسم اللاعب",display:"الاسم الظاهر",signup:"إنشاء حساب",login:"تسجيل الدخول",emailNote:"قد يطلب منك تأكيد البريد الإلكتروني قبل تسجيل الدخول.",signedAs:"مسجل الدخول باسم",pointsLabel:"إجمالي النقاط",played:"المسابقات",logout:"تسجيل الخروج",back:"العودة للرئيسية",friendsTitle:"تحدي الأصدقاء",friendsHint:"أنشئ تحديًا وشارك كوده مع صديقك، أو أدخل كودًا وصلك.",create:"إنشاء تحدٍ جديد",code:"كود دعوة صديق",join:"الانضمام بالكود",myChallenges:"تحدياتي",refresh:"تحديث القائمة",rankingTitle:"الترتيب العالمي",rankingHint:"أفضل اللاعبين حسب مجموع النقاط المسجلة.",refreshRanking:"تحديث الترتيب",loginRequired:"سجل الدخول أولًا لاستخدام هذه الميزة.",created:"تم إنشاء التحدي! شارك الكود مع صديقك: ",joined:"انضممت إلى التحدي بنجاح.",emptyChallenges:"لا توجد تحديات حتى الآن.",emptyRanking:"لا توجد نتائج مسجلة بعد.",loading:"جارٍ التحميل...",saved:"تم حفظ نتيجتك في حسابك.",authError:"حدث خطأ. تحقق من البيانات وحاول مرة أخرى.",signupSuccess:"تم إنشاء الحساب. افحص بريدك لتأكيده إذا طلب Supabase ذلك.",loginSuccess:"تم تسجيل الدخول بنجاح.",logoutSuccess:"تم تسجيل الخروج.",notReady:"تعذر الاتصال بالخدمة. تحقق من الإنترنت.",bestScore:"أفضل نتيجة",playedCount:"عدد المسابقات",challengeStatus:{waiting:"بانتظار صديق",joined:"انضم صديق",completed:"مكتمل"}},
+ en:{title:"Champions Challenge",intro:"Test your brain, earn points and challenge friends!",best:"Best score",total:"Challenges played",choose:"Choose your challenge",cats:["General Knowledge","Science & IQ","Riddles & Logic","History & Geography"],question:"Question",of:"of",correct:"Correct! Well done 🎉",wrong:"Wrong answer!",time:"Time is up!",result:"Challenge completed!",points:"Your score",share:"Share your score",again:"Back to Home",exit:"Exit",footer:"Challenges ⚔️⚔️ - Play, Learn, Challenge",bestResult:"Best score",home:"Home",account:"Account",friends:"Friends",ranking:"Ranking",accountTitle:"Player account",accountHint:"Create an account to save scores and compete.",email:"Email address",password:"Password",username:"Username",display:"Display name",signup:"Create account",login:"Log in",emailNote:"You may need to confirm your email before logging in.",signedAs:"Signed in as",pointsLabel:"Total points",played:"Games played",logout:"Log out",back:"Back home",friendsTitle:"Friend challenges",friendsHint:"Create a challenge and share its code, or enter a code you received.",create:"Create challenge",code:"Friend invite code",join:"Join with code",myChallenges:"My challenges",refresh:"Refresh list",rankingTitle:"Global leaderboard",rankingHint:"Top players by total recorded points.",refreshRanking:"Refresh leaderboard",loginRequired:"Please log in first.",created:"Challenge created! Share this code: ",joined:"You joined the challenge.",emptyChallenges:"No challenges yet.",emptyRanking:"No scores recorded yet.",loading:"Loading...",saved:"Your score was saved to your account.",authError:"Something went wrong. Check your details and try again.",signupSuccess:"Account created. Check your email to confirm it if required.",loginSuccess:"Logged in successfully.",logoutSuccess:"Logged out.",notReady:"Could not connect. Check your internet connection.",bestScore:"Best score",playedCount:"Games played",challengeStatus:{waiting:"Waiting for friend",joined:"Friend joined",completed:"Completed"}}
 };
-
-let lang="ar", current=[],index=0,score=0;
-let seconds=20,clock=null,locked=false,lastScore=0;
-
-function t(key){return words[lang][key]}
-
-function toggleLang(){
- lang=lang==="ar"?"en":"ar";
- document.documentElement.lang=lang;
- document.documentElement.dir=lang==="ar"?"rtl":"ltr";
- document.getElementById("langBtn").textContent=
-  lang==="ar"?"English":"العربية";
- updateHome();
+let lang="ar",current=[],index=0,score=0,seconds=20,clock=null,locked=false,lastScore=0,currentUser=null;
+const t=k=>words[lang][k];
+function msg(id,text,error=false){const el=document.getElementById(id);el.textContent=text;el.className=error?"muted notice error":"muted notice";}
+function localStats(){document.getElementById("best").textContent=localStorage.getItem("best")||0;document.getElementById("total").textContent=localStorage.getItem("played")||0;}
+function updateText(){
+ const ids={title:"title",intro:"intro",bestLabel:"best",totalLabel:"total",choose:"choose",exit:"exit",share:"share",again:"again",footer:"footer",accountTitle:"accountTitle",accountHint:"accountHint",emailLabel:"email",passwordLabel:"password",usernameLabel:"username",displayLabel:"display",signupBtn:"signup",loginBtn:"login",emailNote:"emailNote",signedAsLabel:"signedAs",pointsLabel:"pointsLabel",playedLabel:"played",logoutBtn:"logout",backHome:"back",friendsTitle:"friendsTitle",friendsHint:"friendsHint",createChallengeBtn:"create",codeLabel:"code",joinBtn:"join",myChallengesTitle:"myChallenges",refreshChallenges:"refresh",rankingTitle:"rankingTitle",rankingHint:"rankingHint",refreshRanking:"refreshRanking",navHome:"home",navAccount:"account",navFriends:"friends",navRanking:"ranking"};
+ Object.entries(ids).forEach(([id,key])=>{const e=document.getElementById(id);if(e)e.textContent=t(key)});
+ ["cat1","cat2","cat3","cat4"].forEach((id,i)=>document.getElementById(id).textContent=t("cats")[i]);
+ document.getElementById("langBtn").textContent=lang==="ar"?"English":"العربية";
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.getElementById("email").placeholder=lang==="ar"?"name@example.com":"name@example.com";
+ document.getElementById("password").placeholder=lang==="ar"?"6 أحرف على الأقل":"At least 6 characters";
+ document.getElementById("username").placeholder=lang==="ar"?"champion123":"champion123";
+ document.getElementById("displayName").placeholder=lang==="ar"?"اسمك":"Your name";
+ document.getElementById("joinCode").placeholder=lang==="ar"?"مثال: A1B2C3D4":"e.g. A1B2C3D4";
+ localStats();
 }
-
-function updateHome(){
- document.getElementById("title").textContent=t("title");
- document.getElementById("intro").textContent=t("intro");
- document.getElementById("bestLabel").textContent=t("best");
- document.getElementById("totalLabel").textContent=t("total");
- document.getElementById("choose").textContent=t("choose");
- ["cat1","cat2","cat3","cat4"].forEach((id,i)=>{
-  document.getElementById(id).textContent=t("cats")[i];
- });
- document.getElementById("exit").textContent=t("exit");
- document.getElementById("share").textContent=t("share");
- document.getElementById("again").textContent=t("again");
- document.getElementById("footer").textContent=t("footer");
- document.getElementById("best").textContent=
-  localStorage.getItem("best")||0;
- document.getElementById("total").textContent=
-  localStorage.getItem("played")||0;
+function toggleLang(){lang=lang==="ar"?"en":"ar";updateText();if(currentUser)renderUser();}
+function showPage(id){
+ ["home","account","friends","ranking","game","result"].forEach(x=>document.getElementById(x).style.display="none");
+ document.getElementById(id).style.display=(id==="home"?"block":"block");
+ document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+ const nav={home:"navHome",account:"navAccount",friends:"navFriends",ranking:"navRanking"}[id];if(nav)document.getElementById(nav).classList.add("active");
+ if(id==="account")renderUser();if(id==="friends")loadChallenges();if(id==="ranking")loadLeaderboard();
 }
-
-function startGame(category){
- current=[...questions[category]]
-  .sort(()=>Math.random()-.5).slice(0,10);
- index=0;score=0;
- document.getElementById("home").style.display="none";
- document.getElementById("result").style.display="none";
- document.getElementById("game").style.display="block";
- showQuestion();
-}
-
+function startGame(category){current=[...questions[category]].sort(()=>Math.random()-.5);index=0;score=0;showPage("game");showQuestion();}
 function showQuestion(){
- clearInterval(clock);
- locked=false;seconds=20;
- const q=current[index];
+ clearInterval(clock);locked=false;seconds=20;const q=current[index];
  document.getElementById("question").textContent=q.q[lang==="ar"?0:1];
- document.getElementById("questionCount").textContent=
-  `${t("question")} ${index+1} ${t("of")} ${current.length}`;
- document.getElementById("timer").textContent=seconds;
- document.getElementById("bar").style.width=
-  (index/current.length*100)+"%";
- document.getElementById("feedback").textContent="";
- const answers=document.getElementById("answers");
- answers.innerHTML="";
- q.a[lang==="ar"?0:1].forEach((answer,i)=>{
-  const btn=document.createElement("button");
-  btn.className="answer";
-  btn.textContent=answer;
-  btn.onclick=()=>chooseAnswer(i,btn);
-  answers.appendChild(btn);
- });
- clock=setInterval(()=>{
-  seconds--;
-  document.getElementById("timer").textContent=seconds;
-  if(seconds<=0){
-   clearInterval(clock);
-   chooseAnswer(-1,null);
-  }
- },1000);
+ document.getElementById("questionCount").textContent=`${t("question")} ${index+1} ${t("of")} ${current.length}`;
+ document.getElementById("timer").textContent=seconds;document.getElementById("bar").style.width=(index/current.length*100)+"%";document.getElementById("feedback").textContent="";
+ const box=document.getElementById("answers");box.innerHTML="";
+ q.a[lang==="ar"?0:1].forEach((a,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=a;b.onclick=()=>chooseAnswer(i);box.appendChild(b)});
+ clock=setInterval(()=>{seconds--;document.getElementById("timer").textContent=seconds;if(seconds<=0){clearInterval(clock);chooseAnswer(-1)}},1000);
 }
-
-function chooseAnswer(choice,button){
- if(locked)return;
- locked=true;clearInterval(clock);
- const q=current[index];
- const correct=choice===q.c;
- if(correct)score+=10;
- const buttons=document.querySelectorAll(".answer");
- buttons.forEach((b,i)=>{
-  b.disabled=true;
-  if(i===q.c)b.classList.add("correct");
-  else if(i===choice)b.classList.add("wrong");
- });
- document.getElementById("feedback").textContent=
-  choice===-1?t("time"):correct?t("correct"):t("wrong");
- setTimeout(()=>{
-  index++;
-  if(index<current.length)showQuestion();
-  else finishGame();
- },1100);
+function chooseAnswer(choice){
+ if(locked)return;locked=true;clearInterval(clock);const q=current[index],correct=choice===q.c;if(correct)score+=10;
+ document.querySelectorAll(".answer").forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add("correct");else if(i===choice)b.classList.add("wrong")});
+ document.getElementById("feedback").textContent=choice===-1?t("time"):correct?t("correct"):t("wrong");
+ setTimeout(()=>{index++;if(index<current.length)showQuestion();else finishGame()},900);
 }
-
-function finishGame(){
- document.getElementById("game").style.display="none";
- document.getElementById("result").style.display="block";
- lastScore=score;
- document.getElementById("resultTitle").textContent=t("result");
- document.getElementById("score").textContent=
-  score+" / "+(current.length*10);
- document.getElementById("resultText").textContent=t("points");
- let best=Number(localStorage.getItem("best")||0);
- if(score>best){
-  best=score;
-  localStorage.setItem("best",best);
- }
- let played=Number(localStorage.getItem("played")||0)+1;
- localStorage.setItem("played",played);
- document.getElementById("bestResult").textContent=
-  t("bestResult")+": "+best;
+async function finishGame(){
+ document.getElementById("game").style.display="none";document.getElementById("result").style.display="block";lastScore=score;
+ document.getElementById("resultTitle").textContent=t("result");document.getElementById("score").textContent=score+" / "+(current.length*10);document.getElementById("resultText").textContent=t("points");
+ let best=Number(localStorage.getItem("best")||0);if(score>best){best=score;localStorage.setItem("best",best)}
+ localStorage.setItem("played",Number(localStorage.getItem("played")||0)+1);document.getElementById("bestResult").textContent=t("bestResult")+": "+best;localStats();
+ if(currentUser){const {error}=await db.rpc("record_quiz_result",{p_score:score});if(error){document.getElementById("bestResult").textContent+=" · "+(lang==="ar"?"تعذر حفظ النتيجة على الحساب":"Could not sync score");}else{document.getElementById("bestResult").textContent+=" · "+t("saved");}}
 }
+function shareResult(){const text=lang==="ar"?`حصلت على ${lastScore} نقطة في تحديات ⚔️⚔️! هل تستطيع التفوق عليّ؟`:`I scored ${lastScore} points in Challenges ⚔️⚔️! Can you beat me?`;if(navigator.share)navigator.share({title:"تحديات ⚔️⚔️",text}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>alert(text));else alert(text)}
+function goHome(){clearInterval(clock);showPage("home")}
 
-function shareResult(){
- const msg=lang==="ar"
- ?`حصلت على ${lastScore} نقطة في تحديات ⚔️⚔️! هل تستطيع التفوق عليّ؟`
- :`I scored ${lastScore} points in Challenges ⚔️⚔️! Can you beat me?`;
- if(navigator.share){
-  navigator.share({title:"تحديات ⚔️⚔️",text:msg})
-   .catch(()=>{});
- }else{
-  navigator.clipboard.writeText(msg)
-   .then(()=>alert(msg));
- }
+async function signUp(){
+ if(!db)return msg("authMessage",t("notReady"),true);
+ const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value,username=document.getElementById("username").value.trim(),display_name=document.getElementById("displayName").value.trim();
+ if(!email||password.length<6||!username)return msg("authMessage",lang==="ar"?"أدخل البريد وكلمة مرور من 6 أحرف واسم لاعب.":"Enter email, a password of 6+ characters and a username.",true);
+ const {data,error}=await db.auth.signUp({email,password,options:{data:{username,display_name}}});
+ if(error)return msg("authMessage",error.message,true);
+ if(data.session){currentUser=data.user;msg("authMessage",t("signupSuccess"));renderUser()}else msg("authMessage",t("signupSuccess"));
 }
-
-function goHome(){
- clearInterval(clock);
- document.getElementById("game").style.display="none";
- document.getElementById("result").style.display="none";
- document.getElementById("home").style.display="block";
- updateHome();
+async function signIn(){
+ if(!db)return msg("authMessage",t("notReady"),true);
+ const {data,error}=await db.auth.signInWithPassword({email:document.getElementById("email").value.trim(),password:document.getElementById("password").value});
+ if(error)return msg("authMessage",error.message,true);currentUser=data.user;msg("authMessage",t("loginSuccess"));renderUser();
 }
-
-updateHome();
+async function signOut(){if(!db)return;const {error}=await db.auth.signOut();if(error)return msg("authMessage",error.message,true);currentUser=null;renderUser();msg("authMessage",t("logoutSuccess"))}
+async function renderUser(){
+ const forms=document.getElementById("authForms"),signed=document.getElementById("signedIn");
+ if(!currentUser){forms.classList.remove("hidden");signed.classList.add("hidden");document.getElementById("accountBtn").textContent=t("account");return}
+ forms.classList.add("hidden");signed.classList.remove("hidden");document.getElementById("accountBtn").textContent=t("account");
+ document.getElementById("signedEmail").textContent=currentUser.email||"";
+ const {data}=await db.from("profiles").select("username,display_name,total_points,challenges_played").eq("id",currentUser.id).maybeSingle();
+ document.getElementById("signedAs").textContent=data?.display_name||data?.username||currentUser.email;
+ document.getElementById("myPoints").textContent=data?.total_points??0;document.getElementById("myPlayed").textContent=data?.challenges_played??0;
+}
+async function createChallenge(){
+ if(!currentUser)return msg("friendMessage",t("loginRequired"),true);
+ const {data,error}=await db.from("friend_challenges").insert({creator_id:currentUser.id,category:"general"}).select("code").single();
+ if(error)return msg("friendMessage",error.message,true);
+ msg("friendMessage",t("created")+data.code);await loadChallenges();
+}
+async function joinChallenge(){
+ if(!currentUser)return msg("friendMessage",t("loginRequired"),true);
+ const code=document.getElementById("joinCode").value.trim().toUpperCase();if(!code)return msg("friendMessage",lang==="ar"?"أدخل كود الدعوة.":"Enter an invite code.",true);
+ const {error}=await db.rpc("join_friend_challenge",{p_code:code});if(error)return msg("friendMessage",error.message,true);
+ msg("friendMessage",t("joined"));document.getElementById("joinCode").value="";await loadChallenges();
+}
+async function loadChallenges(){
+ const box=document.getElementById("challengeList");if(!currentUser){box.textContent=t("loginRequired");return}
+ box.textContent=t("loading");
+ const {data,error}=await db.from("friend_challenges").select("id,code,category,status,created_at,creator_id,opponent_id").order("created_at",{ascending:false}).limit(30);
+ if(error){box.textContent=error.message;return}
+ box.innerHTML="";if(!data.length){box.textContent=t("emptyChallenges");return}
+ data.forEach(c=>{const div=document.createElement("div");div.className="item";const status=t("challengeStatus")[c.status]||c.status;div.innerHTML=`<strong>${escapeHtml(c.code)}</strong><br><span class="muted">${escapeHtml(status)} · ${new Date(c.created_at).toLocaleDateString()}</span><br><button class="secondary" style="margin-top:8px" data-code="${escapeHtml(c.code)}">${lang==="ar"?"نسخ الكود":"Copy code"}</button>`;div.querySelector("button").onclick=()=>navigator.clipboard?.writeText(c.code);box.appendChild(div)});
+}
+async function loadLeaderboard(){
+ const box=document.getElementById("leaderboard");box.textContent=t("loading");
+ const {data,error}=await db.from("profiles").select("username,display_name,total_points,challenges_played").order("total_points",{ascending:false}).limit(50);
+ if(error){box.textContent=error.message;return}box.innerHTML="";
+ const rows=(data||[]).filter(x=>(x.total_points||0)>0);if(!rows.length){box.textContent=t("emptyRanking");return}
+ rows.forEach((p,i)=>{const div=document.createElement("div");div.className="item";div.innerHTML=`<strong>#${i+1} · ${escapeHtml(p.display_name||p.username||"Player")}</strong><br><span class="muted">${lang==="ar"?"النقاط":"Points"}: ${Number(p.total_points)||0} · ${lang==="ar"?"المسابقات":"Games"}: ${Number(p.challenges_played)||0}</span>`;box.appendChild(div)});
+}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function init(){
+ updateText();if(!db){msg("authMessage",t("notReady"),true);return}
+ const {data}=await db.auth.getSession();currentUser=data.session?.user||null;
+ db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;renderUser()});
+ renderUser();
+}
+init();
 </script>
 </body>
 </html>
